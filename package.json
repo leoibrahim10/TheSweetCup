@@ -1,0 +1,23 @@
+{
+  "name": "the-sweet-cup",
+  "version": "1.0.0",
+  "description": "The Sweet Cup - Full-Stack Korean Stationery & Gifting E-Commerce Platform",
+  "scripts": {
+    "start:backend": "cd backend && npm start",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build:frontend": "cd frontend && npm run build"
+  },
+  "keywords": [
+    "the-sweet-cup",
+    "korean-stationery",
+    "gifting",
+    "ecommerce",
+    "react",
+    "nodejs-built-in-http",
+    "supabase",
+    "pos-billing"
+  ],
+  "author": "The Sweet Cup",
+  "license": "ISC"
+}

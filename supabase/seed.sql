@@ -1,0 +1,21 @@
+-- ==============================================================================
+-- THE SWEET CUP - SEED SCRIPT (NO DUMMY / SAMPLE INVENTORY)
+-- Per strict requirements: Do NOT insert fictional sample products, dummy categories,
+-- sample customers, or fake sales into the production database.
+--
+-- Only real products and categories uploaded by the store administrator should appear.
+-- ==============================================================================
+
+-- ==============================================================================
+-- ADMIN INITIALIZATION INSTRUCTIONS:
+-- 1. Sign up an account in Supabase Auth (or via /admin/login on the site)
+--    with your desired admin email (e.g. thesweetcup3@gmail.com).
+-- 2. Once registered in auth.users, promote your user to admin role by running:
+--
+--    UPDATE public.profiles
+--    SET role = 'admin'
+--    WHERE email = 'thesweetcup3@gmail.com';
+--
+-- 3. Verify admin promotion:
+--    SELECT id, email, role FROM public.profiles WHERE role = 'admin';
+-- ==============================================================================
