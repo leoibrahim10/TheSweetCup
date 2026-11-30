@@ -29,7 +29,58 @@ const registerAnalyticsRoutes = require('./routes/analytics');
 const registerUploadRoutes = require('./routes/upload');
 
 const PORT = process.env.PORT || 5000;
+const FRONTEND_DIST_DIR = path.resolve(__dirname, '..', 'frontend', 'dist');
 const router = new Router();
+
+const STATIC_MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2'
+};
+
+function serveFrontendAsset(pathname, res) {
+  const indexHtmlPath = path.join(FRONTEND_DIST_DIR, 'index.html');
+  if (!fs.existsSync(indexHtmlPath)) {
+    return false;
+  }
+
+  const relativePath = pathname === '/' ? 'index.html' : decodeURIComponent(pathname).replace(/^\/+/, '');
+  const candidatePath = path.resolve(FRONTEND_DIST_DIR, relativePath);
+
+  let targetFile = indexHtmlPath;
+  if (
+    candidatePath.startsWith(FRONTEND_DIST_DIR + path.sep) &&
+    fs.existsSync(candidatePath) &&
+    fs.statSync(candidatePath).isFile()
+  ) {
+    targetFile = candidatePath;
+  } else if (path.extname(pathname)) {
+    return false;
+  }
+
+  const ext = path.extname(targetFile).toLowerCase();
+  const contentType = STATIC_MIME_TYPES[ext] || 'application/octet-stream';
+  const cacheControl =
+    targetFile === indexHtmlPath ? 'no-cache' : 'public, max-age=31536000, immutable';
+
+  res.writeHead(200, {
+    'Content-Type': contentType,
+    'Cache-Control': cacheControl
+  });
+  fs.createReadStream(targetFile).pipe(res);
+  return true;
+}
 
 // 1. Global Middleware: CORS Handling
 router.use(corsMiddleware);
@@ -98,6 +149,13 @@ const server = http.createServer((req, res) => {
     }
   }
 
+  // Serve built React frontend in production (Render single Web Service)
+  if (req.method === 'GET' && !pathname.startsWith('/api/') && pathname !== '/api') {
+    if (serveFrontendAsset(pathname, res)) {
+      return;
+    }
+  }
+
   // Pass to Router
   router.handle(req, res);
 });
@@ -114,13 +172,16 @@ Health check: http://localhost:${PORT}/api/health
 `);
 });
 
-// Handle graceful shutdown
-process.on('SIGINT', async () => {
+// Handle graceful shutdown (SIGINT local, SIGTERM on Render)
+async function shutdown() {
   console.log('\nGracefully shutting down The Sweet Cup server...');
   await closeMongo();
   server.close(() => {
     process.exit(0);
   });
-});
+}
+
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);
 
 module.exports = server;

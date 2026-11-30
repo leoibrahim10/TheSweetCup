@@ -37,7 +37,9 @@ async function uploadImage(req, res) {
 
     // Return URL accessible via /uploads/<filename>
     const host = req.headers.host || 'localhost:5000';
-    const protocol = req.headers['x-forwarded-proto'] || 'http';
+    const protocol = String(req.headers['x-forwarded-proto'] || 'http')
+      .split(',')[0]
+      .trim();
     const fileUrl = `${protocol}://${host}/uploads/${uniqueName}`;
 
     return sendJson(res, 200, {

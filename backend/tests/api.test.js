@@ -174,3 +174,21 @@ test('8. Frontend contains zero Unsplash stock URLs and zero Supabase references
     assert.equal(/supabase/i.test(content), false, `Found supabase reference in ${file}`);
   }
 });
+
+test('9. Production server serves built frontend SPA and Render config exists', async () => {
+  const renderYaml = fs.readFileSync(path.join(__dirname, '..', '..', 'render.yaml'), 'utf8');
+  assert.match(renderYaml, /buildCommand:\s*npm run build/);
+  assert.match(renderYaml, /startCommand:\s*npm start/);
+  assert.match(renderYaml, /healthCheckPath:\s*\/api\/health/);
+
+  const distIndex = path.join(__dirname, '..', '..', 'frontend', 'dist', 'index.html');
+  if (fs.existsSync(distIndex)) {
+    const homeRes = await request('GET', '/');
+    assert.equal(homeRes.status, 200);
+    assert.match(String(homeRes.body), /<!doctype html>/i);
+
+    const spaRes = await request('GET', '/admin/login');
+    assert.equal(spaRes.status, 200);
+    assert.match(String(spaRes.body), /<!doctype html>/i);
+  }
+});
