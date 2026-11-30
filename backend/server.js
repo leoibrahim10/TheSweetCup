@@ -8,7 +8,10 @@
 const http = require('http');
 const path = require('path');
 const fs = require('fs');
+require('dotenv').config({ path: path.resolve(__dirname, '.env') });
 require('dotenv').config();
+
+const { closeMongo } = require('./config/mongodb');
 
 const Router = require('./utils/router');
 const { parseJsonBody } = require('./utils/bodyParser');
@@ -112,8 +115,9 @@ Health check: http://localhost:${PORT}/api/health
 });
 
 // Handle graceful shutdown
-process.on('SIGINT', () => {
+process.on('SIGINT', async () => {
   console.log('\nGracefully shutting down The Sweet Cup server...');
+  await closeMongo();
   server.close(() => {
     process.exit(0);
   });

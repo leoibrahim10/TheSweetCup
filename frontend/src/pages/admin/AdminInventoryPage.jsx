@@ -374,7 +374,7 @@ export default function AdminInventoryPage() {
       <div className="sweet-card" style={{ backgroundColor: '#FFFFFF', borderRadius: 'var(--radius-xl)', overflow: 'hidden' }}>
         {loading ? (
           <div style={{ textAlign: 'center', padding: '60px' }}>
-            <span style={{ color: 'var(--pink-600)', fontWeight: 700 }}>Loading inventory records from Supabase...</span>
+            <span style={{ color: 'var(--pink-600)', fontWeight: 700 }}>Loading inventory records from MongoDB...</span>
           </div>
         ) : filteredInventory.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-muted)' }}>

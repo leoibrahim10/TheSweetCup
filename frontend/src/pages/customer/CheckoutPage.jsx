@@ -448,7 +448,7 @@ export default function CheckoutPage() {
                   color: 'var(--text-muted)'
                 }}
               >
-                🔒 Stock and prices are atomically verified by Supabase PostgreSQL. Payment status will be set to{' '}
+                🔒 Stock and prices are atomically verified by MongoDB. Payment status will be set to{' '}
                 <strong>PENDING</strong>.
               </div>
 

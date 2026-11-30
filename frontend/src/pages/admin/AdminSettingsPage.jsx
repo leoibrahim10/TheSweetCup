@@ -110,9 +110,9 @@ export default function AdminSettingsPage() {
           </div>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.6 }}>
             The backend is powered by Node.js built-in <code>http</code> server (strictly zero Express.js) directly
-            integrated with Supabase PostgreSQL and Supabase Storage (bucket <code>product-images</code>).
-            All customer orders, pricing, and stock transactions are validated server-side with Row-Level Security
-            enforcing strict customer isolation.
+            integrated with MongoDB and local static image storage (<code>/uploads</code>).
+            All customer orders, pricing, and stock transactions are validated server-side with strict JWT
+            authentication and role-based access control.
           </p>
         </div>
 

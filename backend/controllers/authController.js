@@ -43,7 +43,7 @@ async function login(req, res) {
       return sendError(res, 400, 'Email and password are required.');
     }
 
-    const result = await dataService.loginWithSupabase(email.trim(), password);
+    const result = await dataService.loginUser(email.trim(), password);
 
     return sendJson(res, 200, {
       success: true,
@@ -64,7 +64,7 @@ async function adminLogin(req, res) {
       return sendError(res, 400, 'Email and password are required.');
     }
 
-    const result = await dataService.loginWithSupabase(email.trim(), password);
+    const result = await dataService.loginUser(email.trim(), password);
 
     if (result.user.role !== 'admin') {
       return sendError(res, 403, 'Forbidden: This account does not possess administrator privileges.');
@@ -95,7 +95,7 @@ async function getMe(req, res) {
   });
 }
 
-// Forgot Password - sends Supabase password reset email
+// Forgot Password - generates a password reset token in MongoDB
 async function forgotPassword(req, res) {
   try {
     const { email, redirectTo } = req.body || {};

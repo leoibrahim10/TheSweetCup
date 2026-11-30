@@ -8,8 +8,8 @@ export default function AdminLoginPage() {
   const { login, isAdmin } = useAuth();
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState('thesweetcup3@gmail.com');
-  const [password, setPassword] = useState('admin123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -103,7 +103,7 @@ export default function AdminLoginPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="thesweetcup3@gmail.com"
+                placeholder="Enter administrator email"
                 className="form-input"
                 style={{ paddingLeft: '38px' }}
                 required
@@ -146,25 +146,6 @@ export default function AdminLoginPage() {
             <span>{loading ? 'Authenticating...' : 'Sign In as Admin'}</span>
           </button>
         </form>
-
-        {/* Quick Testing Helper */}
-        <div
-          style={{
-            marginTop: '24px',
-            backgroundColor: 'var(--pink-50)',
-            padding: '14px',
-            borderRadius: 'var(--radius-md)',
-            border: '1px dashed var(--border-color)',
-            fontSize: '0.82rem',
-            color: 'var(--text-muted)'
-          }}
-        >
-          <strong style={{ color: 'var(--pink-600)', display: 'block', marginBottom: '4px' }}>
-            Default Admin Credentials:
-          </strong>
-          <div>Email: <code>thesweetcup3@gmail.com</code></div>
-          <div>Password: <code>admin123</code></div>
-        </div>
 
         <div style={{ textAlign: 'center', marginTop: '24px' }}>
           <Link

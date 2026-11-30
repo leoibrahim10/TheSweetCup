@@ -8,6 +8,7 @@ const path = require('node:path');
 // Start server on ephemeral port by setting PORT=0 before requiring server.js
 process.env.PORT = '0';
 const server = require('../server');
+const { closeMongo } = require('../config/mongodb');
 
 function request(method, reqPath, body = null, headers = {}) {
   return new Promise((resolve, reject) => {
@@ -43,7 +44,8 @@ function request(method, reqPath, body = null, headers = {}) {
   });
 }
 
-test.after(() => {
+test.after(async () => {
+  await closeMongo();
   server.close();
 });
 
@@ -139,19 +141,21 @@ test('6. POS Billing controller is active by default and requires admin access',
   assert.match(billingRoutes, /requireAdmin/);
 });
 
-test('7. Supabase schema.sql enforces RLS, atomic order creation, Pending payment, and 5-image limit', () => {
-  const schema = fs.readFileSync(
-    path.join(__dirname, '..', '..', 'supabase', 'schema.sql'),
+test('7. MongoDB dataService enforces atomic stock deduction, Pending payment, and 5-image limit', () => {
+  const dataServiceSrc = fs.readFileSync(
+    path.join(__dirname, '..', 'services', 'dataService.js'),
     'utf8'
   );
-  assert.match(schema, /ENABLE ROW LEVEL SECURITY/);
-  assert.match(schema, /CREATE OR REPLACE FUNCTION public\.create_order_atomic/);
-  assert.match(schema, /payment_status\s+TEXT\s+NOT NULL\s+DEFAULT\s+'Pending'/);
-  assert.match(schema, /v_current_count >= 5/);
-  assert.match(schema, /protect_profile_role/);
+  const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
+  assert.equal(pkg.dependencies['@supabase/supabase-js'], undefined);
+  assert.ok(pkg.dependencies.mongodb);
+  assert.match(dataServiceSrc, /_deductStockAtomically/);
+  assert.match(dataServiceSrc, /payment_status:\s*'Pending'/);
+  assert.match(dataServiceSrc, /\.slice\(0,\s*5\)/);
+  assert.match(dataServiceSrc, /role:\s*'customer'/);
 });
 
-test('8. Frontend contains zero Unsplash stock URLs and zero Supabase secret keys', () => {
+test('8. Frontend contains zero Unsplash stock URLs and zero Supabase references', () => {
   const srcDir = path.join(__dirname, '..', '..', 'frontend', 'src');
   function walk(dir) {
     let files = [];
@@ -167,5 +171,6 @@ test('8. Frontend contains zero Unsplash stock URLs and zero Supabase secret key
     const content = fs.readFileSync(file, 'utf8');
     assert.equal(content.includes('unsplash.com'), false, `Found unsplash.com in ${file}`);
     assert.equal(content.includes('service_role'), false, `Found service_role in ${file}`);
+    assert.equal(/supabase/i.test(content), false, `Found supabase reference in ${file}`);
   }
 });

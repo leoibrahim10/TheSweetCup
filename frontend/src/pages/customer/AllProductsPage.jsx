@@ -85,7 +85,7 @@ export default function AllProductsPage() {
             All Stationery & Gifts
           </h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '1rem' }}>
-            Browse verified real-time inventory direct from our Supabase catalog.
+            Browse verified real-time inventory direct from our MongoDB catalog.
           </p>
         </div>
 
@@ -205,7 +205,7 @@ export default function AllProductsPage() {
         {loading ? (
           <div style={{ textAlign: 'center', padding: '80px 0' }}>
             <span style={{ fontSize: '1.1rem', color: 'var(--pink-600)', fontWeight: 700 }}>
-              🌸 Loading products from Supabase...
+              🌸 Loading products from MongoDB...
             </span>
           </div>
         ) : products.length === 0 ? (
@@ -225,7 +225,7 @@ export default function AllProductsPage() {
               No Products Available Yet
             </h3>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.94rem', marginBottom: '20px', lineHeight: 1.6 }}>
-              Our store only displays real inventory verified in Supabase. Check back soon as our team adds fresh Korean stationery items!
+              Our store only displays real inventory verified in MongoDB. Check back soon as our team adds fresh Korean stationery items!
             </p>
             {(search || selectedCategory !== 'all' || stockFilter !== 'all') && (
               <button onClick={handleClearFilters} className="btn btn-secondary btn-sm">

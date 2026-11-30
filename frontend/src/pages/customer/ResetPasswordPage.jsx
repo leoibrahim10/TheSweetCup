@@ -17,7 +17,7 @@ export default function ResetPasswordPage() {
   const [success, setSuccess] = useState('');
 
   useEffect(() => {
-    // Parse Supabase recovery tokens from hash (#access_token=...&type=recovery) or query (?token_hash=...)
+    // Parse password recovery tokens from hash (#access_token=...&type=recovery) or query (?token_hash=...)
     const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
     const hashAccessToken = hashParams.get('access_token');
     const queryTokenHash = searchParams.get('token_hash');

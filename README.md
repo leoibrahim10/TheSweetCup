@@ -13,8 +13,8 @@
 2. [Branding & Visual Design](#2-branding--visual-design)
 3. [Key Modules & Features](#3-key-modules--features)
 4. [Important: Payment Integration Status (ON HOLD)](#4-important-payment-integration-status-on-hold)
-5. [Database Architecture & Supabase Setup](#5-database-architecture--supabase-setup)
-6. [Supabase Storage Configuration](#6-supabase-storage-configuration)
+5. [Database Architecture & MongoDB Setup](#5-database-architecture--mongodb-setup)
+6. [Image Storage Configuration](#6-image-storage-configuration)
 7. [Environment Variables](#7-environment-variables)
 8. [Backend REST API Documentation](#8-backend-rest-api-documentation)
 9. [Admin Credentials & Access](#9-admin-credentials--access)
@@ -30,9 +30,9 @@
 | **Frontend** | React.js (Vite) | Single-Page Application, JavaScript, CSS |
 | **Backend** | Node.js | **Zero Express.js, Zero NestJS, Zero Fastify, Zero Koa, Zero Next.js** |
 | **HTTP Server** | Node.js built-in `http` module | Implemented custom router, CORS, and request parser using built-in modules (`http`, `url`, `crypto`, `fs`, `path`) |
-| **Database** | Supabase PostgreSQL | Relational schema with RLS, foreign keys, indexes, triggers, and atomic functions |
-| **Image Storage** | Supabase Storage | Multi-image support (up to 5 images per product) with local static fallback |
-| **Authentication** | Supabase Auth + Admin HMAC | Role-based authorization verified on every protected API endpoint |
+| **Database** | MongoDB Atlas | Document collections with unique indexes, atomic stock updates, and role separation |
+| **Image Storage** | Local Static Storage (`/uploads`) | Multi-image support (up to 5 images per product) served via Node.js HTTP |
+| **Authentication** | JWT (HS256) + scrypt | Role-based authorization verified on every protected API endpoint |
 | **Styling** | Vanilla CSS Design System | Soft pastel pinks (`#FFF0F5`, `#FFE4E8`, `#EC407A`), rounded cards, mobile responsive |
 
 ---
@@ -97,49 +97,31 @@ Per client requirements:
 
 ---
 
-## 5. Database Architecture & Supabase Setup
+## 5. Database Architecture & MongoDB Setup
 
-The database schema is fully defined in [`supabase/schema.sql`](file:///c:/Users/Lenovo/OneDrive/Desktop/THE_SWEET_CUP/supabase/schema.sql) and initial seed data in [`supabase/seed.sql`](file:///c:/Users/Lenovo/OneDrive/Desktop/THE_SWEET_CUP/supabase/seed.sql).
+The backend connects directly to MongoDB via `backend/config/mongodb.js` and automatically creates collection indexes on startup. Administrator accounts (`role: 'admin'`) are stored in the MongoDB `users` collection.
 
-### To setup on Supabase:
-1. Create a new project in [Supabase](https://supabase.com).
-2. Go to the **SQL Editor** in your Supabase dashboard.
-3. Paste and run the contents of [`supabase/schema.sql`](file:///c:/Users/Lenovo/OneDrive/Desktop/THE_SWEET_CUP/supabase/schema.sql).
-4. Paste and run the contents of [`supabase/seed.sql`](file:///c:/Users/Lenovo/OneDrive/Desktop/THE_SWEET_CUP/supabase/seed.sql).
-5. Copy your **Project URL** and **Service Role Key** (or Anon Key) from **Project Settings -> API**.
-6. Place them in `backend/.env`.
+### To setup MongoDB:
+1. Configure `MONGODB_URI` and `MONGODB_DB_NAME` in `backend/.env` (see `backend/.env.example`).
+2. Start the backend server (`cd backend && npm start`). Indexes are initialized automatically.
 
 ---
 
-## 6. Supabase Storage Configuration
-1. In your Supabase Dashboard, go to **Storage**.
-2. Click **New Bucket** and name it `product-images`.
-3. Set the bucket to **Public** so product images can be viewed by customers.
-4. Add the bucket policy allowing upload permissions for service-role/admin.
+## 6. Image Storage Configuration
 
-*(Note: If Supabase Storage keys are not set, the backend automatically saves uploaded images to `backend/uploads/` and serves them statically via the Node.js HTTP server).*
+Uploaded product images (up to 5 per product, max 5 MB each) are stored in `backend/uploads/` and served statically by the Node.js HTTP server at `/uploads/<filename>`.
 
 ---
 
 ## 7. Environment Variables
 
-Create `backend/.env` (see [`backend/.env.example`](file:///c:/Users/Lenovo/OneDrive/Desktop/THE_SWEET_CUP/backend/.env.example)):
+Create `backend/.env` (see `backend/.env.example`):
 ```env
 PORT=5000
-NODE_ENV=development
-JWT_SECRET=the-sweet-cup-super-secure-jwt-secret-key-2026
-
-# Supabase Credentials (Optional for local testing; populated for live Supabase)
-SUPABASE_URL=https://your-project-id.supabase.co
-SUPABASE_ANON_KEY=your-anon-public-key
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-secret-key
-
-# Business Branding
-BUSINESS_NAME="The Sweet Cup"
-BUSINESS_TAGLINE="Cute things, sweet feelings"
-BUSINESS_PHONE="9480078655"
-BUSINESS_EMAIL="thesweetcup3@gmail.com"
-BUSINESS_ADDRESS="Mama’s Joint Road, 5th Main, 3rd Cross, beside Malnad Cafe"
+JWT_SECRET=change-this-to-a-strong-random-secret
+ENABLE_POS=true
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-url>/
+MONGODB_DB_NAME=thesweetcup
 ```
 
 ---
@@ -169,7 +151,7 @@ All endpoints are built using the native Node.js `http` module:
 | `POST` | `/api/billing` | Admin | Create in-store POS bill with stock deduction |
 | `GET` | `/api/billing` | Admin | List historical bills |
 | `GET` | `/api/analytics` | Admin | Overview metrics, daily/weekly/monthly sales, best sellers |
-| `POST` | `/api/upload` | Admin | Upload image (Supabase Storage / local fallback) |
+| `POST` | `/api/upload` | Admin | Upload image (local static storage) |
 | `POST` | `/api/auth/login` | Admin | Authenticate administrator |
 | `GET` | `/api/auth/me` | Admin | Verify active session |
 
@@ -179,9 +161,7 @@ All endpoints are built using the native Node.js `http` module:
 
 To access the Admin Portal:
 1. Go to `/admin/login` or click **Admin** in the navigation bar.
-2. Default administrator credentials:
-   - **Email:** `thesweetcup3@gmail.com`
-   - **Password:** `admin123`
+2. Sign in with an administrator account stored in the MongoDB `users` collection (`role: "admin"`).
 3. Upon signing in, the administrator can manage inventory, categories, customer orders, POS billing, and sales analytics.
 
 ---

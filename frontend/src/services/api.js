@@ -1,6 +1,6 @@
 // frontend/src/services/api.js
 // Centralized REST API Service for The Sweet Cup
-// Connects React frontend directly to pure Node.js backend & Supabase
+// Connects React frontend directly to pure Node.js backend & MongoDB
 
 const API_BASE = '/api';
 
