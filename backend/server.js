@@ -71,8 +71,13 @@ function serveFrontendAsset(pathname, res) {
 
   const ext = path.extname(targetFile).toLowerCase();
   const contentType = STATIC_MIME_TYPES[ext] || 'application/octet-stream';
+  const isHashedAsset = targetFile.startsWith(path.join(FRONTEND_DIST_DIR, 'assets') + path.sep);
   const cacheControl =
-    targetFile === indexHtmlPath ? 'no-cache' : 'public, max-age=31536000, immutable';
+    targetFile === indexHtmlPath
+      ? 'no-cache'
+      : isHashedAsset
+        ? 'public, max-age=31536000, immutable'
+        : 'no-cache';
 
   res.writeHead(200, {
     'Content-Type': contentType,

@@ -167,7 +167,7 @@ export default function HomePage() {
             {/* Right: Client-Themed Illustration Asset */}
             <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', position: 'relative' }}>
               <img
-                src="/open-store-illustration.svg"
+                src="/open-store-illustration.svg?v=2"
                 alt="The Sweet Cup Storefront"
                 style={{
                   width: '100%',
