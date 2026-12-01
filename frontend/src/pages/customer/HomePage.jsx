@@ -5,7 +5,7 @@ import { Sparkles, ShoppingBag, ArrowRight, Gift, Star, MapPin, Phone, Mail, Hea
 import { api } from '../../services/api';
 import ProductCard from '../../components/common/ProductCard';
 import CategoryCard from '../../components/common/CategoryCard';
-import SweetCupWordmark, { SweetCupInline } from '../../components/common/SweetCupWordmark';
+import { SweetCupInline } from '../../components/common/SweetCupWordmark';
 
 export default function HomePage() {
   const [categories, setCategories] = useState([]);
@@ -108,7 +108,11 @@ export default function HomePage() {
                   lineHeight: 1.05
                 }}
               >
-                <SweetCupWordmark size="hero" showTagline />
+                <img
+                  src="/sweet-cup-wordmark.png"
+                  alt="The Sweet Cup — Cute things, sweet feelings"
+                  style={{ width: '100%', maxWidth: '340px', height: 'auto', display: 'block' }}
+                />
               </h1>
 
               <p

@@ -127,18 +127,12 @@ export default function LoginPage() {
         }}
       >
         {/* Brand Header */}
-        <div style={{ textAlign: 'center', marginBottom: '28px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '24px' }}>
           <img
-            src="/cup-icon.svg"
-            alt="The Sweet Cup"
-            style={{ width: '54px', height: '54px', margin: '0 auto 10px' }}
+            src="/sweet-cup-logo.png"
+            alt="The Sweet Cup — Cute things, sweet feelings"
+            style={{ width: '240px', maxWidth: '100%', height: 'auto', margin: '0 auto' }}
           />
-          <h1 style={{ fontSize: '1.7rem', color: 'var(--pink-600)', margin: '0 0 6px' }}>
-            The Sweet Cup
-          </h1>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', fontWeight: 600 }}>
-            Cute things, sweet feelings
-          </p>
         </div>
 
         {/* Tab Switcher */}
