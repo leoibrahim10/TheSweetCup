@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useNavigate, useSearchParams, Link, Navigate } from 'react-router-dom';
 import { Mail, Lock, User, Phone, AlertCircle, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import SweetCupWordmark from '../../components/common/SweetCupWordmark';
 import { api } from '../../services/api';
 
 export default function LoginPage() {
@@ -127,12 +128,21 @@ export default function LoginPage() {
         }}
       >
         {/* Brand Header */}
-        <div style={{ textAlign: 'center', marginBottom: '24px' }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '12px',
+            marginBottom: '26px'
+          }}
+        >
           <img
-            src="/sweet-cup-logo.png"
-            alt="The Sweet Cup — Cute things, sweet feelings"
-            style={{ width: '240px', maxWidth: '100%', height: 'auto', margin: '0 auto' }}
+            src="/cup-mascot.png"
+            alt=""
+            style={{ width: '68px', height: '68px', objectFit: 'contain', flexShrink: 0 }}
           />
+          <SweetCupWordmark size="footer" showTagline />
         </div>
 
         {/* Tab Switcher */}

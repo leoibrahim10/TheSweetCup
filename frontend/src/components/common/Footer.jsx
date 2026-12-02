@@ -2,7 +2,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Heart, Sparkles, Clock, ShieldAlert } from 'lucide-react';
-import { SweetCupInline } from './SweetCupWordmark';
+import SweetCupWordmark, { SweetCupInline } from './SweetCupWordmark';
 import { useAuth } from '../../context/AuthContext';
 
 export default function Footer() {
@@ -28,12 +28,13 @@ export default function Footer() {
         >
           {/* Brand Info */}
           <div>
-            <div style={{ marginBottom: '14px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '14px' }}>
               <img
-                src="/sweet-cup-logo.png"
-                alt="The Sweet Cup — Cute things, sweet feelings"
-                style={{ width: '220px', maxWidth: '100%', height: 'auto' }}
+                src="/cup-mascot.png"
+                alt=""
+                style={{ width: '58px', height: '58px', objectFit: 'contain', flexShrink: 0 }}
               />
+              <SweetCupWordmark size="footer" showTagline />
             </div>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', marginBottom: '14px', lineHeight: 1.6 }}>
               Cute things, sweet feelings. Your favorite Korean aesthetic stationery, journaling supplies, plushies, and gift shop in town!

@@ -6,43 +6,43 @@ const PINK = '#FA5A8C';
 
 const SIZE_CONFIG = {
   hero: {
-    theSize: 'clamp(1.25rem, 2.4vw, 1.65rem)',
+    theSize: 'clamp(1.18rem, 2.3vw, 1.72rem)',
     theMarginBottom: '-0.18em',
-    theMarginLeft: '1.1em',
-    sweetSize: 'clamp(3rem, 6vw, 4.35rem)',
-    cupSize: 'clamp(1.85rem, 3.6vw, 2.55rem)',
+    theMarginLeft: '1.95em',
+    sweetSize: 'clamp(3.15rem, 6.2vw, 4.65rem)',
+    cupSize: 'clamp(1.95rem, 3.8vw, 2.85rem)',
     cupMarginTop: '-0.22em',
-    cupMarginLeft: '1.65em',
-    heartSize: '0.42em',
-    taglineSize: 'clamp(0.85rem, 1.4vw, 1.05rem)',
-    taglineGap: '8px',
-    lineWidth: '34px',
+    cupMarginLeft: '0.45em',
+    heartSize: '0.40em',
+    taglineSize: 'clamp(0.88rem, 1.4vw, 1.08rem)',
+    taglineGap: '7px',
+    lineWidth: 'clamp(22px, 3vw, 36px)',
     taglineMarginTop: '6px'
   },
   navbar: {
     theSize: '0.68rem',
     theMarginBottom: '-0.22em',
-    theMarginLeft: '0.85em',
-    sweetSize: '1.48rem',
+    theMarginLeft: '1.9em',
+    sweetSize: '1.46rem',
     cupSize: '0.94rem',
-    cupMarginTop: '-0.24em',
-    cupMarginLeft: '1.45em',
-    heartSize: '0.45em',
-    taglineSize: '0.58rem',
+    cupMarginTop: '-0.22em',
+    cupMarginLeft: '0.42em',
+    heartSize: '0.42em',
+    taglineSize: '0.62rem',
     taglineGap: '4px',
-    lineWidth: '14px',
-    taglineMarginTop: '1px'
+    lineWidth: '12px',
+    taglineMarginTop: '2px'
   },
   footer: {
-    theSize: '0.95rem',
+    theSize: '0.92rem',
     theMarginBottom: '-0.2em',
-    theMarginLeft: '0.95em',
-    sweetSize: '2.15rem',
+    theMarginLeft: '1.95em',
+    sweetSize: '2.1rem',
     cupSize: '1.35rem',
     cupMarginTop: '-0.22em',
-    cupMarginLeft: '1.5em',
+    cupMarginLeft: '0.45em',
     heartSize: '0.42em',
-    taglineSize: '0.76rem',
+    taglineSize: '0.78rem',
     taglineGap: '6px',
     lineWidth: '20px',
     taglineMarginTop: '4px'
@@ -55,10 +55,10 @@ function CupLetterP() {
       viewBox="0 0 38 46"
       aria-hidden="true"
       style={{
-        height: '0.96em',
+        height: '0.93em',
         width: 'auto',
         display: 'inline-block',
-        verticalAlign: '-0.26em',
+        verticalAlign: '-0.23em',
         marginLeft: '0.02em',
         overflow: 'visible'
       }}
@@ -205,6 +205,7 @@ export function SweetCupWordmark({
           color: PINK,
           letterSpacing: '0.01em',
           lineHeight: 0.95,
+          alignSelf: 'center',
           marginTop: cfg.cupMarginTop,
           marginLeft: cfg.cupMarginLeft,
           display: 'inline-flex',

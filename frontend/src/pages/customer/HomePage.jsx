@@ -5,7 +5,8 @@ import { Sparkles, ShoppingBag, ArrowRight, Gift, Star, MapPin, Phone, Mail, Hea
 import { api } from '../../services/api';
 import ProductCard from '../../components/common/ProductCard';
 import CategoryCard from '../../components/common/CategoryCard';
-import { SweetCupInline } from '../../components/common/SweetCupWordmark';
+import SweetCupWordmark, { SweetCupInline } from '../../components/common/SweetCupWordmark';
+import StorefrontIllustration from '../../components/common/StorefrontIllustration';
 
 export default function HomePage() {
   const [categories, setCategories] = useState([]);
@@ -47,9 +48,10 @@ export default function HomePage() {
     <div className="home-page">
       {/* 1. HERO SECTION */}
       <section
+        className="hero-section"
         style={{
           background: 'linear-gradient(180deg, #FFF0F5 0%, #FFFFFF 100%)',
-          padding: '40px 0 60px',
+          padding: '44px 0 64px',
           overflow: 'hidden',
           position: 'relative'
         }}
@@ -103,23 +105,21 @@ export default function HomePage() {
 
               <h1
                 aria-label="The Sweet Cup — Cute things, sweet feelings"
+                className="hero-wordmark-wrap"
                 style={{
                   margin: '0 0 22px',
                   lineHeight: 1.05
                 }}
               >
-                <img
-                  src="/sweet-cup-wordmark.png"
-                  alt="The Sweet Cup — Cute things, sweet feelings"
-                  style={{ width: '100%', maxWidth: '340px', height: 'auto', display: 'block' }}
-                />
+                <SweetCupWordmark size="hero" showTagline />
               </h1>
 
               <p
                 style={{
-                  fontSize: '1.05rem',
+                  fontSize: 'clamp(0.98rem, 1.4vw, 1.08rem)',
                   color: 'var(--text-muted)',
-                  lineHeight: 1.65,
+                  fontWeight: 600,
+                  lineHeight: 1.7,
                   marginBottom: '28px',
                   maxWidth: '520px'
                 }}
@@ -128,7 +128,7 @@ export default function HomePage() {
                 undated aesthetic study planners, and boba-themed deco stickers!
               </p>
 
-              <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
+              <div className="hero-cta-row" style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
                 <Link to="/products" className="btn btn-primary btn-lg">
                   <ShoppingBag size={20} />
                   <span>Shop Now</span>
@@ -143,48 +143,48 @@ export default function HomePage() {
               <div
                 style={{
                   display: 'flex',
-                  gap: '24px',
-                  marginTop: '36px',
+                  flexWrap: 'wrap',
+                  gap: '16px 24px',
+                  marginTop: '32px',
                   borderTop: '1px solid var(--border-color)',
-                  paddingTop: '20px'
+                  paddingTop: '18px'
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <Gift size={20} color="#EC407A" />
-                  <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-main)' }}>
+                  <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-main)' }}>
                     Cute Gift Wrapping
                   </span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <Star size={20} color="#EC407A" fill="#EC407A" />
-                  <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-main)' }}>
+                  <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-main)' }}>
                     Handpicked Goods
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Right: Client-Themed Illustration Asset */}
+            {/* Right: Crisp Vector Storefront Illustration */}
             <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', position: 'relative' }}>
-              <img
-                src="/open-store-illustration.svg?v=2"
-                alt="The Sweet Cup Storefront"
-                style={{
-                  width: '100%',
-                  maxWidth: '680px',
-                  maxHeight: 'calc(100vh - 140px)',
-                  height: 'auto',
-                  objectFit: 'contain',
-                  borderRadius: 'var(--radius-xl)'
-                }}
-              />
+              <StorefrontIllustration />
             </div>
           </div>
         </div>
         <style>{`
           @media (max-width: 900px) {
+            .hero-section {
+              padding: 28px 0 44px !important;
+            }
             .hero-grid {
               grid-template-columns: 1fr !important;
+              gap: 28px !important;
+            }
+          }
+          @media (max-width: 480px) {
+            .hero-cta-row .btn-lg {
+              padding: 12px 22px;
+              font-size: 0.96rem;
             }
           }
         `}</style>
@@ -301,7 +301,7 @@ export default function HomePage() {
       {/* 4. ABOUT SECTION PREVIEW */}
       <section style={{ padding: '70px 0', backgroundColor: 'var(--bg-pastel)' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '40px', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '40px', alignItems: 'center' }}>
             <div>
               <span style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--pink-500)', textTransform: 'uppercase', letterSpacing: '1px' }}>
                 Our Sweet Story

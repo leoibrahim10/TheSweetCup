@@ -4,7 +4,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { ShoppingBag, ShieldCheck, Search, Menu, X, User, LogOut, Package } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
-import { SweetCupInline } from './SweetCupWordmark';
+import SweetCupWordmark, { SweetCupInline } from './SweetCupWordmark';
 
 export default function Navbar() {
   const { cartCount, setIsCartOpen } = useCart();
@@ -37,10 +37,11 @@ export default function Navbar() {
           {/* Brand */}
           <Link to="/" className="nav-brand" onClick={() => setMobileMenuOpen(false)} aria-label="The Sweet Cup — Cute things, sweet feelings">
             <img
-              src="/sweet-cup-logo.png"
-              alt="The Sweet Cup — Cute things, sweet feelings"
-              style={{ height: '54px', width: 'auto', objectFit: 'contain' }}
+              src="/cup-mascot.png"
+              alt=""
+              className="nav-brand-img"
             />
+            <SweetCupWordmark size="navbar" showTagline />
           </Link>
 
           {/* Desktop Nav Links */}
@@ -268,6 +269,20 @@ export default function Navbar() {
         @media (max-width: 868px) {
           .desktop-only { display: none !important; }
           .mobile-only { display: flex !important; }
+        }
+        @media (max-width: 480px) {
+          .nav-container { height: 64px; }
+          .nav-brand { gap: 8px; }
+          .nav-brand-img { width: 40px; height: 40px; }
+          .nav-brand .sweet-cup-wordmark {
+            transform: scale(0.86);
+            transform-origin: left center;
+          }
+          .announcement-bar {
+            font-size: 0.76rem;
+            padding: 7px 12px;
+            line-height: 1.4;
+          }
         }
       `}</style>
     </>
