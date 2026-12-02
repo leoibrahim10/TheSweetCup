@@ -110,11 +110,12 @@ export default function Navbar() {
                 </Link>
                 <button
                   onClick={logout}
-                  className="btn btn-sm"
-                  style={{ background: 'none', border: 'none', color: 'var(--text-muted)', padding: '6px' }}
-                  title="Sign Out"
+                  className="btn btn-secondary btn-sm"
+                  title="Logout"
+                  aria-label="Logout"
                 >
-                  <LogOut size={16} />
+                  <LogOut size={15} />
+                  <span>Logout</span>
                 </button>
               </div>
             ) : (
@@ -139,15 +140,17 @@ export default function Navbar() {
               {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
             </button>
 
-            {/* Admin Portal Shortcut */}
-            <Link
-              to={isAdmin ? '/admin' : '/admin/login'}
-              className="btn btn-outline btn-sm desktop-only"
-              title="Admin Portal"
-            >
-              <ShieldCheck size={16} />
-              <span>{isAdmin ? 'Dashboard' : 'Admin'}</span>
-            </Link>
+            {/* Admin Portal Shortcut (hidden for logged-in customers) */}
+            {(!isLoggedIn || isAdmin) && (
+              <Link
+                to={isAdmin ? '/admin' : '/admin/login'}
+                className="btn btn-outline btn-sm desktop-only"
+                title="Admin Portal"
+              >
+                <ShieldCheck size={16} />
+                <span>{isAdmin ? 'Dashboard' : 'Admin'}</span>
+              </Link>
+            )}
 
             {/* Mobile Menu Toggle */}
             <button
@@ -229,9 +232,10 @@ export default function Navbar() {
                       logout();
                       setMobileMenuOpen(false);
                     }}
-                    className="btn btn-outline btn-sm"
+                    className="btn btn-secondary btn-sm"
                   >
-                    <span>Sign Out</span>
+                    <LogOut size={16} />
+                    <span>Logout</span>
                   </button>
                 </>
               ) : (
@@ -245,14 +249,16 @@ export default function Navbar() {
                 </Link>
               )}
 
-              <Link
-                to={isAdmin ? '/admin' : '/admin/login'}
-                className="btn btn-outline btn-sm"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <ShieldCheck size={16} />
-                <span>Admin Portal</span>
-              </Link>
+              {(!isLoggedIn || isAdmin) && (
+                <Link
+                  to={isAdmin ? '/admin' : '/admin/login'}
+                  className="btn btn-outline btn-sm"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  <ShieldCheck size={16} />
+                  <span>{isAdmin ? 'Admin Dashboard' : 'Admin Portal'}</span>
+                </Link>
+              )}
             </div>
           </div>
         )}

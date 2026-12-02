@@ -3,8 +3,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Heart, Sparkles, Clock, ShieldAlert } from 'lucide-react';
 import { SweetCupInline } from './SweetCupWordmark';
+import { useAuth } from '../../context/AuthContext';
 
 export default function Footer() {
+  const { isLoggedIn, isAdmin } = useAuth();
   return (
     <footer
       style={{
@@ -151,11 +153,13 @@ export default function Footer() {
             <Heart size={14} color="#EC407A" fill="#EC407A" />
             <span>for stationery lovers</span>
           </div>
-          <div>
-            <Link to="/admin/login" style={{ color: 'var(--pink-400)', fontWeight: 600 }}>
-              Admin Portal
-            </Link>
-          </div>
+          {(!isLoggedIn || isAdmin) && (
+            <div>
+              <Link to={isAdmin ? '/admin' : '/admin/login'} style={{ color: 'var(--pink-400)', fontWeight: 600 }}>
+                {isAdmin ? 'Admin Dashboard' : 'Admin Portal'}
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </footer>
